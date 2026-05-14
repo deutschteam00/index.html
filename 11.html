@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>German Verbs Practice Game</title>
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f5f5f5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.container{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  width:420px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+h1{
+  font-size:18px;
+  margin-bottom:10px;
+}
+.word{
+  font-size:20px;
+  margin:10px 0;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border:1px solid #ccc;
+  border-radius:8px;
+}
+button{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:none;
+  border-radius:8px;
+  background:#4a90e2;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+button:hover{
+  background:#357ab8;
+}
+.feedback{
+  margin-top:10px;
+  font-weight:bold;
+}
+.score{
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Практика немецких неправильных глаголов</h1>
+  <div class="word" id="question"></div>
+
+  <input type="text" id="prateritum" placeholder="Präteritum (например: ging)" />
+  <input type="text" id="perfekt" placeholder="Perfekt (например: ist gegangen)" />
+
+  <button onclick="checkAnswer()">Проверить</button>
+  <button onclick="nextWord()">Следующий</button>
+
+  <div class="feedback" id="feedback"></div>
+  <div class="score" id="score"></div>
+</div>
+
+<script>
+const verbs = [
+  {inf:"braten", ru:"жарить", pra:"briet", per:"gebraten"},
+  {inf:"fallen", ru:"падать", pra:"fiel", per:"ist gefallen"},
+  {inf:"fangen", ru:"ловить", pra:"fing", per:"gefangen"},
+  {inf:"halten", ru:"держать/останавливаться", pra:"hielt", per:"gehalten"},
+  {inf:"lassen", ru:"оставлять/позволять", pra:"ließ", per:"gelassen"},
+  {inf:"laufen", ru:"бежать", pra:"lief", per:"ist gelaufen"},
+  {inf:"raten", ru:"советовать", pra:"riet", per:"geraten"},
+  {inf:"schlafen", ru:"спать", pra:"schlief", per:"geschlafen"},
+  {inf:"heißen", ru:"называться", pra:"hieß", per:"geheißen"},
+  {inf:"gehen", ru:"идти", pra:"ging", per:"ist gegangen"},
+  {inf:"rufen", ru:"звать", pra:"rief", per:"gerufen"}
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadWord(){
+  const v = verbs[current];
+  document.getElementById("question").innerText =
+    `${v.inf} (${v.ru})`;
+  document.getElementById("prateritum").value = "";
+  document.getElementById("perfekt").value = "";
+  document.getElementById("feedback").innerText = "";
+  answered = false;
+}
+
+function checkAnswer(){
+  if(answered) return;
+  const v = verbs[current];
+  const p1 = document.getElementById("prateritum").value.trim();
+  const p2 = document.getElementById("perfekt").value.trim();
+
+  let correct = 0;
+  if(p1 === v.pra) correct++;
+  if(p2 === v.per) correct++;
+
+  if(correct === 2){
+    document.getElementById("feedback").innerText = "✔ Верно!";
+    score++;
+  } else {
+    document.getElementById("feedback").innerText =
+      `✖ Правильно: ${v.pra}, ${v.per}`;
+  }
+
+  document.getElementById("score").innerText = `Счёт: ${score}/${verbs.length}`;
+  answered = true;
+}
+
+function nextWord(){
+  current++;
+  if(current >= verbs.length) current = 0;
+  loadWord();
+}
+
+loadWord();
+document.getElementById("score").innerText = `Счёт: ${score}/${verbs.length}`;
+</script>
+</body>
+</html>
